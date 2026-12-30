@@ -1,26 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand, SectionHeading } from "@/components/site/blocks";
-import { JsonLd } from "@/components/site/json-ld";
-import { getDictionary } from "@/lib/dictionaries";
-import { localePath } from "@/lib/i18n";
-import { resolveLocale, type LangParams } from "@/lib/page-locale";
-import { buildMetadata, organizationSchema } from "@/lib/seo";
 
-export async function generateMetadata({ params }: LangParams) {
-  const locale = await resolveLocale(params);
-  const isEn = locale === "en";
-
-  return buildMetadata({
-    locale,
-    title: isEn
-      ? "Facebook Ad Accounts, Verified Business Managers & Farm Profiles | AdBinPay"
-      : "Ad Account Facebook, Business Manager Verificati e Profili Farm | AdBinPay",
-    description: isEn
-      ? "Compare Profile + BM (€30), Verified Business Manager (€160), Farmed Profile (€20), and 1 Ad Account (€15) with clear delivery, 2FA setup, and SEO guide."
-      : "Confronta Profilo + BM (30 €), Business Manager Verificato (160 €), Profilo Farmato (20 €) e 1 Ad Account (15 €) con consegna, 2FA e guida SEO.",
-    path: "/business-manager",
-  });
-}
+type PageProps = {
+  params: Promise<{ lang: string }>;
+};
 
 const PRODUCTS = [
   {
@@ -156,13 +139,34 @@ const SPECS_BLOCKS = [
   },
 ];
 
-export default async function BusinessManagerPage({ params }: LangParams) {
-  const locale = await resolveLocale(params);
-  const { home } = getDictionary(locale);
-  const isEn = locale === "en";
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { lang } = await params;
+  const isEn = lang === "en";
+  const base = "https://adbinpayfinal.vercel.app";
 
+  return {
+    title: isEn
+      ? "Facebook Ad Accounts, Verified Business Managers & Farm Profiles | AdBinPay"
+      : "Ad Account Facebook, Business Manager Verificati e Profili Farm | AdBinPay",
+    description: isEn
+      ? "Compare Profile + BM (€30), Verified Business Manager (€160), Farmed Profile (€20), and 1 Ad Account (€15) with clear delivery and 2FA setup."
+      : "Confronta Profilo + BM (30 €), Business Manager Verificato (160 €), Profilo Farmato (20 €) e 1 Ad Account (15 €) con consegna e 2FA.",
+    alternates: {
+      canonical: `${base}/${isEn ? "en" : "it"}/business-manager`,
+      languages: {
+        it: `${base}/it/business-manager`,
+        en: `${base}/en/business-manager`,
+      },
+    },
+  };
+}
+
+export default async function BusinessManagerPage({ params }: PageProps) {
+  const { lang } = await params;
+  const isEn = lang === "en";
+  const prefix = isEn ? "/en" : "/it";
+  const buyHref = `${prefix}/virtual-cards`;
   const buyLabel = isEn ? "Buy now" : "Acquista ora";
-  const buyHref = localePath(locale, "/virtual-cards");
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -172,20 +176,23 @@ export default async function BusinessManagerPage({ params }: LangParams) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: `https://adbinpayfinal.vercel.app${localePath(locale, "")}`,
+        item: `https://adbinpayfinal.vercel.app${prefix}`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: isEn ? "Ad Accounts & BM" : "Ad Account e BM",
-        item: `https://adbinpayfinal.vercel.app${localePath(locale, "/business-manager")}`,
+        item: `https://adbinpayfinal.vercel.app${prefix}/business-manager`,
       },
     ],
   };
 
   return (
     <>
-      <JsonLd data={[organizationSchema(locale), breadcrumbSchema]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
       <section className="mx-auto max-w-6xl px-4 pt-12 pb-8">
         <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -276,14 +283,11 @@ export default async function BusinessManagerPage({ params }: LangParams) {
       </section>
 
       <section id="consegna-setup" className="mx-auto max-w-6xl px-4 py-10 space-y-6">
-        <SectionHeading
-          eyebrow={isEn ? "Delivery & Setup" : "Consegna e configurazione"}
-          title={
-            isEn
-              ? "How handover, 2FA, and configuration work"
-              : "Come funzionano consegna, 2FA e configurazione"
-          }
-        />
+        <h2 className="text-2xl font-bold tracking-tight">
+          {isEn
+            ? "How handover, 2FA, and configuration work"
+            : "Come funzionano consegna, 2FA e configurazione"}
+        </h2>
         <div className="grid gap-4 md:grid-cols-2">
           {SPECS_BLOCKS.map((block) => (
             <div key={block.titleIt} className="rounded-xl border p-5">
@@ -299,14 +303,11 @@ export default async function BusinessManagerPage({ params }: LangParams) {
       </section>
 
       <section id="guida-ad-account" className="mx-auto max-w-6xl px-4 py-10 space-y-4">
-        <SectionHeading
-          eyebrow="SEO"
-          title={
-            isEn
-              ? "Facebook Ad Accounts: search intent, structure, and scaling"
-              : "Ad Account Facebook: cosa cerca chi li usa e come strutturarli"
-          }
-        />
+        <h2 className="text-2xl font-bold tracking-tight">
+          {isEn
+            ? "Facebook Ad Accounts: search intent, structure, and scaling"
+            : "Ad Account Facebook: cosa cerca chi li usa e come strutturarli"}
+        </h2>
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
           <p>
             {isEn
@@ -320,8 +321,6 @@ export default async function BusinessManagerPage({ params }: LangParams) {
           </p>
         </div>
       </section>
-
-      <CtaBand locale={locale} {...home.cta} />
     </>
   );
 }
