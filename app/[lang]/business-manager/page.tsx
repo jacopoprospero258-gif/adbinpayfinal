@@ -1,342 +1,237 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CryptoInvoiceCheckout } from "@/components/CryptoInvoiceCheckout";
 
-import { useMemo, useState } from "react";
-
-type NetworkKey = "usdt-trc20" | "usdt-erc20" | "btc";
-
-type Props = {
-  isEn?: boolean;
-  itemName: string;
-  amountEur: number;
-};
-
-const WALLETS: Record<
-  NetworkKey,
-  { label: string; address: string; etaIt: string; etaEn: string }
-> = {
-  "usdt-trc20": {
-    label: "USDT (TRC-20)",
-    address: "DA_INSERIRE_DOPO_TRC20",
-    etaIt: "Conferma tipica: 1–3 min",
-    etaEn: "Typical confirmation: 1–3 min",
-  },
-  "usdt-erc20": {
-    label: "USDT (ERC-20)",
-    address: "DA_INSERIRE_DOPO_ERC20",
-    etaIt: "Conferma tipica: 2–5 min",
-    etaEn: "Typical confirmation: 2–5 min",
-  },
-  btc: {
-    label: "Bitcoin (BTC)",
-    address: "DA_INSERIRE_DOPO_BTC",
-    etaIt: "Conferma tipica: 10–30 min",
-    etaEn: "Typical confirmation: 10–30 min",
-  },
+type PageProps = {
+  params: Promise<{ lang: string }>;
 };
 
 const WA_BASE = "https://wa.me/19453986602";
 const TG_URL = "https://t.me/Adbinpay";
 
-function makeOrderId(amountEur: number) {
-  const rnd = Math.floor(1000 + Math.random() * 9000);
-  const stamp = new Date().toISOString().slice(2, 10).replace(/-/g, "");
-  return `ABP-${stamp}-${amountEur}-${rnd}`;
+const ITEMS = [
+  {
+    id: "p-bm",
+    cat: ["Combo operativa", "Operational combo"],
+    title: ["Profilo + Business Manager", "Profile + Business Manager"],
+    price: ["30 €", "€30"],
+    amountEur: 30,
+    badge: ["2FA + BM", "2FA + BM"],
+    theme: "from-slate-900 via-slate-800 to-indigo-950",
+    code: "PROFILE + BM",
+    sub: ["Pagine, pixel e ruoli pronti", "Pages, pixels & roles ready"],
+    desc: [
+      "Abbinamento tra profilo configurato e Business Manager per avviare la gestione di pagine, pixel e ruoli senza perdere tempo.",
+      "Pairing of a configured profile and Business Manager to manage pages, pixels, and roles without losing time.",
+    ],
+    specs: [
+      ["Profilo con 2FA attiva", "Profile with active 2FA"],
+      ["Collegamento iniziale con BM", "Initial BM pairing"],
+    ],
+  },
+  {
+    id: "bm-ver",
+    cat: ["Asset verificato", "Verified asset"],
+    title: ["Business Manager Verificato", "Verified Business Manager"],
+    price: ["160 €", "€160"],
+    amountEur: 160,
+    badge: ["VERIFIED", "VERIFIED"],
+    theme: "from-emerald-950 via-slate-900 to-teal-950",
+    code: "VERIFIED BM",
+    sub: ["Struttura con verifica completata", "Structure with completed verification"],
+    desc: [
+      "Business Manager già verificato per campagne che richiedono maggiore solidità strutturale.",
+      "Verified Business Manager for campaigns requiring stronger structural reliability.",
+    ],
+    specs: [
+      ["Verifica aziendale completata", "Completed business verification"],
+      ["Pronto per assegnazione asset", "Ready for asset assignment"],
+    ],
+  },
+  {
+    id: "p-ver",
+    cat: ["Profilo verificato", "Verified profile"],
+    title: ["Profilo Verificato (con documento)", "Verified Profile (ID verified)"],
+    price: ["50 €", "€50"],
+    amountEur: 50,
+    badge: ["ID CHECK", "ID CHECK"],
+    theme: "from-indigo-950 via-slate-900 to-slate-950",
+    code: "ID PROFILE",
+    sub: ["Identità verificata e 2FA", "Verified identity and 2FA"],
+    desc: [
+      "Profilo con verifica documentale completata per chi cerca maggiore continuità operativa.",
+      "Profile with completed document verification for higher operational continuity.",
+    ],
+    specs: [
+      ["Controllo identità superato", "Passed identity check"],
+      ["Accesso protetto 2FA", "2FA protected access"],
+    ],
+  },
+  {
+    id: "p-farm",
+    cat: ["Profilo base", "Base profile"],
+    title: ["Profilo Farmato", "Farmed Profile"],
+    price: ["20 €", "€20"],
+    amountEur: 20,
+    badge: ["WARMED", "WARMED"],
+    theme: "from-zinc-900 via-slate-900 to-neutral-950",
+    code: "FARMED",
+    sub: ["Cronologia e impostazioni base", "Baseline history and settings"],
+    desc: [
+      "Profilo preparato con attività di base per test, gestione ruoli o affiancamento.",
+      "Profile prepared with baseline activity for testing, role management, or support.",
+    ],
+    specs: [
+      ["Impostazioni iniziali curate", "Curated initial settings"],
+      ["Consegna guidata", "Guided delivery"],
+    ],
+  },
+  {
+    id: "ad-acc",
+    cat: ["Account pubblicitario", "Ad account"],
+    title: ["1 Ad Account", "1 Ad Account"],
+    price: ["15 €", "€15"],
+    amountEur: 15,
+    badge: ["ADS READY", "ADS READY"],
+    theme: "from-sky-950 via-slate-900 to-slate-950",
+    code: "AD ACCOUNT",
+    sub: ["Spazio per campagne attive", "Space for active campaigns"],
+    desc: [
+      "Singolo account pubblicitario da collegare al tuo Business Manager per scalare i flussi.",
+      "Single ad account to connect to your Business Manager to scale workflows.",
+    ],
+    specs: [
+      ["Assegnazione rapida", "Fast assignment"],
+      ["Supporto dedicato", "Dedicated support"],
+    ],
+  },
+];
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { lang } = await params;
+  const isEn = lang === "en";
+  return {
+    title: isEn
+      ? "Business Manager & Profiles | AdBinPay"
+      : "Business Manager e Profili | AdBinPay",
+    description: isEn
+      ? "Fixed-price Business Manager structures, verified profiles, and ad accounts with direct crypto checkout."
+      : "Strutture Business Manager, profili verificati e ad account a prezzo fisso con checkout crypto diretto.",
+  };
 }
 
-export function CryptoInvoiceCheckout({
-  isEn = false,
-  itemName,
-  amountEur,
-}: Props) {
-  const [network, setNetwork] = useState<NetworkKey>("usdt-trc20");
-  const [orderId, setOrderId] = useState<string>(() => makeOrderId(amountEur));
-  const [deliveryEmail, setDeliveryEmail] = useState("");
-  const [contactHandle, setContactHandle] = useState("");
-  const [txHash, setTxHash] = useState("");
-  const [copiedField, setCopiedField] = useState<
-    "addr" | "order" | "receipt" | null
-  >(null);
-  const [submitted, setSubmitted] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
-
-  const current = WALLETS[network];
-  const isPlaceholder = current.address.startsWith("DA_INSERIRE_DOPO_");
-
-  const receiptText = useMemo(() => {
-    return [
-      `Order ID: ${orderId}`,
-      `Status: PENDING_REVIEW`,
-      `Item: ${itemName}`,
-      `Amount: ${isEn ? `€${amountEur}` : `${amountEur} €`}`,
-      `Network: ${current.label}`,
-      `Delivery Email: ${deliveryEmail || "-"}`,
-      `Contact: ${contactHandle || "-"}`,
-      `TXID / Hash: ${txHash || "pending"}`,
-    ].join(" | ");
-  }, [
-    orderId,
-    itemName,
-    amountEur,
-    isEn,
-    current.label,
-    deliveryEmail,
-    contactHandle,
-    txHash,
-  ]);
-
-  const copyText = async (
-    value: string,
-    field: "addr" | "order" | "receipt"
-  ) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedField(field);
-      setTimeout(() => setCopiedField(null), 1800);
-    } catch {
-      setCopiedField(null);
-    }
-  };
-
-  const validateBeforeConfirm = () => {
-    const trimmed = deliveryEmail.trim();
-    if (!trimmed || !trimmed.includes("@")) {
-      setErrorMsg(
-        isEn
-          ? "Enter a valid delivery email so we can track and send your order."
-          : "Inserisci un'email valida dove ricevere l'ordine e il tracciamento."
-      );
-      return false;
-    }
-    setErrorMsg("");
-    setSubmitted(true);
-    return true;
-  };
-
-  const encodedMessage = encodeURIComponent(
-    isEn
-      ? `Hello AdBinPay, please track my order:\n${receiptText.replace(/ \| /g, "\n")}`
-      : `Ciao AdBinPay, ecco il riepilogo per tracciare l'ordine:\n${receiptText.replace(/ \| /g, "\n")}`
-  );
-
-  const openChannel = (url: string) => {
-    if (!validateBeforeConfirm()) return;
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
+export default async function BusinessManagerPage({ params }: PageProps) {
+  const { lang } = await params;
+  const isEn = lang === "en";
+  const defaultItem = ITEMS[0];
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-slate-950 p-6 text-white shadow-sm">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
-              {submitted
-                ? isEn
-                  ? "Tracked • Awaiting check"
-                  : "Tracciato • In verifica"
-                : isEn
-                  ? "Direct Crypto Invoice"
-                  : "Checkout Crypto Diretto"}
-            </span>
-            <button
-              type="button"
-              onClick={() => copyText(orderId, "order")}
-              className="rounded bg-white/10 px-2 py-0.5 font-mono text-[11px] text-white/90 hover:bg-white/15"
-            >
-              {orderId} ·{" "}
-              {copiedField === "order"
-                ? isEn
-                  ? "Copied"
-                  : "Copiato"
-                : isEn
-                  ? "Copy ID"
-                  : "Copia ID"}
-            </button>
-          </div>
-          <h3 className="mt-2 text-xl font-bold">{itemName}</h3>
-        </div>
-        <div className="text-right">
-          <p className="text-xs text-white/60">
-            {isEn ? "Fixed total" : "Totale fisso"}
-          </p>
-          <p className="text-2xl font-bold">
-            {isEn ? `€${amountEur}` : `${amountEur} €`}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        <div>
-          <label className="block text-xs font-medium text-white/75">
-            {isEn
-              ? "1. Delivery email (required)"
-              : "1. Email di consegna (obbligatoria)"}
-          </label>
-          <input
-            type="email"
-            required
-            value={deliveryEmail}
-            onChange={(e) => setDeliveryEmail(e.target.value)}
-            placeholder="nome@dominio.com"
-            className="mt-1.5 w-full rounded-lg border border-white/15 bg-slate-900 px-3 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-emerald-400 focus:outline-none"
-          />
-        </div>
-        <div>
-          <label className="block text-xs font-medium text-white/75">
-            {isEn
-              ? "Telegram / WhatsApp handle (optional)"
-              : "Handle Telegram / WhatsApp (opzionale)"}
-          </label>
-          <input
-            type="text"
-            value={contactHandle}
-            onChange={(e) => setContactHandle(e.target.value)}
-            placeholder="@username"
-            className="mt-1.5 w-full rounded-lg border border-white/15 bg-slate-900 px-3 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-emerald-400 focus:outline-none"
-          />
-        </div>
-      </div>
-
-      <div className="mt-5">
-        <p className="text-xs font-medium text-white/75">
-          {isEn ? "2. Select network" : "2. Seleziona la rete"}
-        </p>
-        <div className="mt-2 grid grid-cols-3 gap-2">
-          {(Object.keys(WALLETS) as NetworkKey[]).map((key) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => {
-                setNetwork(key);
-                setCopiedField(null);
-              }}
-              className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
-                network === key
-                  ? "border-emerald-400 bg-emerald-500/15 text-emerald-300"
-                  : "border-white/15 bg-white/5 text-white/75 hover:bg-white/10"
-              }`}
-            >
-              {WALLETS[key].label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-4">
-        <div className="flex items-center justify-between gap-2 text-xs text-white/70">
-          <span>{isEn ? "3. Deposit address" : "3. Indirizzo di invio"}</span>
-          <span>{isEn ? current.etaEn : current.etaIt}</span>
-        </div>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <code className="break-all text-xs text-white">{current.address}</code>
-          <button
-            type="button"
-            onClick={() => copyText(current.address, "addr")}
-            className="rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-950"
-          >
-            {copiedField === "addr"
-              ? isEn
-                ? "Copied"
-                : "Copiato"
-              : isEn
-                ? "Copy"
-                : "Copia"}
-          </button>
-        </div>
-        {isPlaceholder && (
-          <p className="mt-2 text-[11px] text-amber-300">
-            {isEn
-              ? "Draft mode: replace wallet addresses before accepting live transfers."
-              : "Modalità bozza: inserisci i wallet reali prima di accettare pagamenti."}
-          </p>
-        )}
-      </div>
-
-      <div className="mt-4">
-        <label className="block text-xs font-medium text-white/75">
-          {isEn
-            ? "4. TXID / Transaction Hash (for tracking)"
-            : "4. TXID / Hash transazione (per tracciamento)"}
-        </label>
-        <input
-          type="text"
-          value={txHash}
-          onChange={(e) => setTxHash(e.target.value)}
-          placeholder={
-            isEn
-              ? "Paste transaction hash..."
-              : "Incolla l'hash della transazione..."
-          }
-          className="mt-1.5 w-full rounded-lg border border-white/15 bg-slate-900 px-3 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-emerald-400 focus:outline-none"
-        />
-      </div>
-
-      {errorMsg && (
-        <p className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
-          {errorMsg}
-        </p>
-      )}
-
-      <p className="mt-3 text-xs text-amber-300/90">
-        {isEn
-          ? "Send only on the selected network. Keep your Order ID and email matching what you send in chat."
-          : "Invia solo sulla rete selezionata. Tieni Numero d'Ordine ed email identici a quelli inviati in chat."}
-      </p>
-
-      <div className="mt-5 flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={() => openChannel(`${WA_BASE}?text=${encodedMessage}`)}
-          className="inline-flex flex-1 items-center justify-center rounded-lg bg-emerald-500 px-4 py-3 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
-        >
-          {isEn ? "Confirm via WhatsApp" : "Conferma su WhatsApp Business"}
-        </button>
-        <button
-          type="button"
-          onClick={() => openChannel(`${TG_URL}?text=${encodedMessage}`)}
-          className="inline-flex flex-1 items-center justify-center rounded-lg bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950 hover:bg-sky-400"
-        >
-          Telegram @Adbinpay
-        </button>
-      </div>
-
-      {submitted && (
-        <div className="mt-5 rounded-xl border border-emerald-400/30 bg-emerald-950/30 p-4 text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-semibold text-emerald-300">
-              {isEn
-                ? "Order summary ready for tracking"
-                : "Riepilogo ordine pronto per il tracciamento"}
+    <main className="min-h-screen bg-slate-950 text-white">
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-8">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-emerald-400">
+              {isEn ? "Catalog • Fixed Pricing" : "Catalogo • Prezzi Fissi"}
             </p>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => copyText(receiptText, "receipt")}
-                className="rounded bg-white/15 px-2.5 py-1 font-medium text-white hover:bg-white/20"
-              >
-                {copiedField === "receipt"
-                  ? isEn
-                    ? "Copied"
-                    : "Copiato"
-                  : isEn
-                    ? "Copy receipt"
-                    : "Copia ricevuta"}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setOrderId(makeOrderId(amountEur));
-                  setSubmitted(false);
-                  setTxHash("");
-                }}
-                className="rounded bg-white/10 px-2.5 py-1 font-medium text-white/80 hover:bg-white/15"
-              >
-                {isEn ? "New order" : "Nuovo ordine"}
-              </button>
-            </div>
+            <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
+              {isEn ? "Business Manager & Profiles" : "Business Manager e Profili"}
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm text-white/70">
+              {isEn
+                ? "Select an asset below or complete a direct crypto invoice with order tracking."
+                : "Scegli un asset qui sotto oppure completa un checkout crypto diretto con tracciamento ordine."}
+            </p>
           </div>
-          <p className="mt-2 break-all font-mono text-white/85">{receiptText}</p>
+          <div className="flex flex-wrap gap-2 text-xs">
+            <Link
+              href={`/${lang}/rules`}
+              className="rounded-lg border border-white/15 px-3 py-2 text-white/80 hover:bg-white/10"
+            >
+              {isEn ? "Rules" : "Regole"}
+            </Link>
+            <Link
+              href={`/${lang}/about`}
+              className="rounded-lg border border-white/15 px-3 py-2 text-white/80 hover:bg-white/10"
+            >
+              {isEn ? "About" : "Chi siamo"}
+            </Link>
+            <Link
+              href={`/${lang}/guides/ad-accounts-bm-profiles`}
+              className="rounded-lg border border-white/15 px-3 py-2 text-white/80 hover:bg-white/10"
+            >
+              {isEn ? "Guide" : "Guida"}
+            </Link>
+          </div>
         </div>
-      )}
-    </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {ITEMS.map((item) => {
+            const text = encodeURIComponent(
+              isEn
+                ? `Hello AdBinPay, I want info on ${item.title[1]} (${item.price[1]}).`
+                : `Ciao AdBinPay, vorrei info su ${item.title[0]} (${item.price[0]}).`
+            );
+            return (
+              <article
+                key={item.id}
+                className={`flex flex-col justify-between rounded-2xl border border-white/10 bg-gradient-to-br ${item.theme} p-6`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded bg-white/10 px-2 py-0.5 text-[11px] font-semibold">
+                      {isEn ? item.badge[1] : item.badge[0]}
+                    </span>
+                    <span className="text-lg font-bold text-emerald-300">
+                      {isEn ? item.price[1] : item.price[0]}
+                    </span>
+                  </div>
+                  <p className="mt-4 text-xs text-white/60">
+                    {isEn ? item.cat[1] : item.cat[0]}
+                  </p>
+                  <h2 className="mt-1 text-xl font-bold">
+                    {isEn ? item.title[1] : item.title[0]}
+                  </h2>
+                  <p className="mt-2 text-sm text-white/75">
+                    {isEn ? item.desc[1] : item.desc[0]}
+                  </p>
+                  <ul className="mt-4 space-y-1.5 text-xs text-white/80">
+                    {item.specs.map((spec) => (
+                      <li key={spec[0]}>• {isEn ? spec[1] : spec[0]}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  <a
+                    href={`${WA_BASE}?text=${text}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 rounded-lg bg-emerald-500 px-3 py-2 text-center text-xs font-semibold text-slate-950 hover:bg-emerald-400"
+                  >
+                    WhatsApp
+                  </a>
+                  <a
+                    href={TG_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 rounded-lg bg-sky-500 px-3 py-2 text-center text-xs font-semibold text-slate-950 hover:bg-sky-400"
+                  >
+                    Telegram
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="checkout-crypto" className="mx-auto max-w-4xl px-4 pb-16">
+        <CryptoInvoiceCheckout
+          isEn={isEn}
+          itemName={isEn ? defaultItem.title[1] : defaultItem.title[0]}
+          amountEur={defaultItem.amountEur}
+        />
+      </section>
+    </main>
   );
 }
