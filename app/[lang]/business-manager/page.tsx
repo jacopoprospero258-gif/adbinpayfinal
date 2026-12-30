@@ -16,9 +16,9 @@ const PRODUCTS = [
     priceEn: "€30",
     badgeIt: "Setup rapido",
     badgeEn: "Fast setup",
-    image: "/images/assets/profile-bm.jpg",
-    altIt: "Profilo pubblicitario abbinato a Business Manager",
-    altEn: "Ad profile paired with Business Manager",
+    visualCode: "PROFILE + BM",
+    visualSubIt: "Asset & Role Pairing",
+    visualSubEn: "Asset & Role Pairing",
     descIt:
       "Abbinamento operativo tra profilo configurato e Business Manager per avviare la gestione di pagine, pixel e ruoli senza perdere tempo.",
     descEn:
@@ -44,9 +44,9 @@ const PRODUCTS = [
     priceEn: "€160",
     badgeIt: "Verifica completata",
     badgeEn: "Verified",
-    image: "/images/assets/bm-verified.jpg",
-    altIt: "Business Manager verificato per gestione multi-account",
-    altEn: "Verified Business Manager for multi-account operations",
+    visualCode: "VERIFIED BM",
+    visualSubIt: "Multi-Account Hub",
+    visualSubEn: "Multi-Account Hub",
     descIt:
       "Struttura aziendale verificata pensata per centralizzare domini, pixel, cataloghi e assegnazioni multi-account con separazione chiara dei ruoli.",
     descEn:
@@ -72,9 +72,9 @@ const PRODUCTS = [
     priceEn: "€20",
     badgeIt: "2FA attiva",
     badgeEn: "2FA enabled",
-    image: "/images/assets/ad-profile.jpg",
-    altIt: "Profilo farmato con foto profilo e igiene operativa",
-    altEn: "Farmed profile with photo and operational hygiene",
+    visualCode: "FARMED ID",
+    visualSubIt: "2FA & Clean History",
+    visualSubEn: "2FA & Clean History",
     descIt:
       "Profilo pubblicitario con foto coerente, autenticazione a due fattori (2FA) e cronologia ordinata per test, backup o rotazione operatori.",
     descEn:
@@ -100,9 +100,9 @@ const PRODUCTS = [
     priceEn: "€15",
     badgeIt: "Slot singolo",
     badgeEn: "Single slot",
-    image: "/images/assets/ad-account.jpg",
-    altIt: "Singolo ad account per separare budget e campagne",
-    altEn: "Single ad account to separate budgets and campaigns",
+    visualCode: "1 AD ACCOUNT",
+    visualSubIt: "Isolated Spend Slot",
+    visualSubEn: "Isolated Spend Slot",
     descIt:
       "Account pubblicitario singolo per isolare budget, storico, pixel e reportistica di una specifica campagna, brand o cliente.",
     descEn:
@@ -125,17 +125,48 @@ const SPECS_BLOCKS = [
     titleIt: "Consegna e assegnazione ruoli",
     titleEn: "Delivery & role assignment",
     bodyIt:
-      "Dopo l'ordine ricevi credenziali, codici 2FA o istruzioni di assegnazione in base all'asset scelto, così eviti sovrapposizioni tra amministratori e media buyer.",
+      "Dopo l'ordine ricevi credenziali, codici 2FA o istruzioni di assegnazione in base all'asset scelto. Separare amministratori, analisti e media buyer riduce gli errori operativi e impedisce che un singolo cambio di permesso blocchi l'intero team.",
     bodyEn:
-      "After ordering, you receive credentials, 2FA codes, or assignment instructions tailored to the asset, avoiding admin vs. media buyer overlaps.",
+      "After ordering, you receive credentials, 2FA codes, or assignment instructions tailored to the asset. Separating admins, analysts, and media buyers reduces operational errors and prevents a single permission change from blocking the whole team.",
   },
   {
-    titleIt: "Configurazione iniziale e sicurezza",
-    titleEn: "Initial setup & security",
+    titleIt: "Configurazione iniziale e sicurezza 2FA",
+    titleEn: "Initial setup & 2FA security",
     bodyIt:
-      "Verifica il primo login in un ambiente browser pulito, conferma la 2FA e collega domini, pixel e carte virtuali con limiti di spesa coerenti.",
+      "Esegui il primo accesso in un ambiente browser pulito, salva i codici di autenticazione a due fattori (2FA) e verifica il collegamento di dominio, pixel e catalogo prima di avviare il traffico a pagamento.",
     bodyEn:
-      "Verify first login inside a clean browser environment, confirm 2FA, and connect domains, pixels, and virtual cards with matching limits.",
+      "Run first login inside a clean browser environment, store two-factor authentication (2FA) codes safely, and verify domain, pixel, and catalog links before launching paid traffic.",
+  },
+  {
+    titleIt: "Abbinamento carte virtuali e plafond",
+    titleEn: "Virtual card pairing & limits",
+    bodyIt:
+      "Collega ogni account o iniziativa a una carta virtuale dedicata con tetti di spesa chiari: semplifica la riconciliazione contabile, limita l'esposizione su eventuali blocchi di pagamento e rende più prevedibile lo scaling.",
+    bodyEn:
+      "Pair each account or initiative with a dedicated virtual card with clear spend limits: this simplifies accounting reconciliation, caps payment-issue exposure, and makes scaling more predictable.",
+  },
+  {
+    titleIt: "Checklist pre-campagna e continuità",
+    titleEn: "Pre-campaign checklist & continuity",
+    bodyIt:
+      "Prima di scalare il budget, controlla fuso orario, valuta di fatturazione, intestazione fiscale e backup di accesso. Una struttura ordinata evita cambi improvvisi durante i picchi di spesa.",
+    bodyEn:
+      "Before scaling spend, verify time zone, billing currency, tax details, and access backups. A clean setup avoids sudden changes during peak traffic.",
+  },
+];
+
+const FAQS = [
+  {
+    qIt: "Quando conviene scegliere 1 Ad Account (15 €) rispetto a un Business Manager Verificato (160 €)?",
+    qEn: "When should you pick 1 Ad Account (€15) vs. a Verified Business Manager (€160)?",
+    aIt: "1 Ad Account è ideale per isolare una singola campagna, un test o un cliente con budget separato; il Business Manager Verificato serve quando devi centralizzare domini, pixel, cataloghi e più account sotto un perimetro aziendale strutturato.",
+    aEn: "1 Ad Account fits isolating a single campaign, test, or client budget; a Verified Business Manager fits centralizing domains, pixels, catalogs, and multiple accounts under one structured hub.",
+  },
+  {
+    qIt: "Che differenza c'è tra Profilo Farmato (20 €) e Profilo + BM (30 €)?",
+    qEn: "What is the difference between a Farmed Profile (€20) and Profile + BM (€30)?",
+    aIt: "Il Profilo Farmato copre la base operativa con 2FA per backup, test o rotazione; Profilo + BM aggiunge l'abbinamento iniziale con Business Manager per gestire asset e permessi in modo più rapido.",
+    aEn: "A Farmed Profile covers the 2FA baseline for backup, testing, or rotation; Profile + BM adds initial Business Manager pairing for faster asset and permission management.",
   },
 ];
 
@@ -149,8 +180,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ? "Facebook Ad Accounts, Verified Business Managers & Farm Profiles | AdBinPay"
       : "Ad Account Facebook, Business Manager Verificati e Profili Farm | AdBinPay",
     description: isEn
-      ? "Compare Profile + BM (€30), Verified Business Manager (€160), Farmed Profile (€20), and 1 Ad Account (€15) with clear delivery and 2FA setup."
-      : "Confronta Profilo + BM (30 €), Business Manager Verificato (160 €), Profilo Farmato (20 €) e 1 Ad Account (15 €) con consegna e 2FA.",
+      ? "Complete pillar guide and pricing for Profile + BM (€30), Verified Business Manager (€160), Farmed Profile (€20), and 1 Ad Account (€15) with 2FA delivery."
+      : "Guida pilastro e prezzi per Profilo + BM (30 €), Business Manager Verificato (160 €), Profilo Farmato (20 €) e 1 Ad Account (15 €) con consegna 2FA.",
     alternates: {
       canonical: `${base}/${isEn ? "en" : "it"}/business-manager`,
       languages: {
@@ -187,16 +218,31 @@ export default async function BusinessManagerPage({ params }: PageProps) {
     ],
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: isEn ? f.qEn : f.qIt,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: isEn ? f.aEn : f.aIt,
+      },
+    })),
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([breadcrumbSchema, faqSchema]),
+        }}
       />
 
       <section className="mx-auto max-w-6xl px-4 pt-12 pb-8">
         <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          {isEn ? "Asset & Setup" : "Asset e Setup"}
+          {isEn ? "Pillar Page • Asset & Setup" : "Pagina Pilastro • Asset e Setup"}
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
           {isEn
@@ -205,8 +251,8 @@ export default async function BusinessManagerPage({ params }: PageProps) {
         </h1>
         <p className="mt-3 max-w-3xl text-base text-muted-foreground">
           {isEn
-            ? "Transparent pricing and structured handover for Profile + BM (€30), Verified Business Manager (€160), Farmed Profile (€20), and 1 Ad Account (€15)."
-            : "Prezzi chiari e consegna strutturata per Profilo + BM (30 €), Business Manager Verificato (160 €), Profilo Farmato (20 €) e 1 Ad Account (15 €)."}
+            ? "Transparent pricing, 2FA delivery standards, and SEO architecture guide for Profile + BM (€30), Verified Business Manager (€160), Farmed Profile (€20), and 1 Ad Account (€15)."
+            : "Prezzi trasparenti, standard di consegna con 2FA e guida SEO per Profilo + BM (30 €), Business Manager Verificato (160 €), Profilo Farmato (20 €) e 1 Ad Account (15 €)."}
         </p>
 
         <nav
@@ -240,16 +286,25 @@ export default async function BusinessManagerPage({ params }: PageProps) {
               className="flex flex-col justify-between rounded-2xl border bg-card p-5"
             >
               <div>
-                <div className="relative mb-4 aspect-[4/3] overflow-hidden rounded-xl border bg-muted">
-                  <span className="absolute top-2.5 left-2.5 rounded-md bg-background/90 px-2.5 py-1 text-xs font-semibold">
-                    {isEn ? item.badgeEn : item.badgeIt}
-                  </span>
-                  <img
-                    src={item.image}
-                    alt={isEn ? item.altEn : item.altIt}
-                    className="h-full w-full object-cover"
-                  />
+                <div className="relative mb-4 flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-xl border bg-slate-900 p-4 text-white">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-semibold">
+                      {isEn ? item.badgeEn : item.badgeIt}
+                    </span>
+                    <span className="text-xs font-semibold text-white/80">
+                      {isEn ? item.priceEn : item.priceIt}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="text-lg font-bold tracking-tight">
+                      {item.visualCode}
+                    </p>
+                    <p className="text-xs text-white/75">
+                      {isEn ? item.visualSubEn : item.visualSubIt}
+                    </p>
+                  </div>
                 </div>
+
                 <p className="text-xs text-muted-foreground">
                   {isEn ? item.categoryEn : item.categoryIt}
                 </p>
@@ -302,23 +357,39 @@ export default async function BusinessManagerPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section id="guida-ad-account" className="mx-auto max-w-6xl px-4 py-10 space-y-4">
+      <section id="guida-ad-account" className="mx-auto max-w-6xl px-4 py-10 space-y-6">
         <h2 className="text-2xl font-bold tracking-tight">
           {isEn
             ? "Facebook Ad Accounts: search intent, structure, and scaling"
-            : "Ad Account Facebook: cosa cerca chi li usa e come strutturarli"}
+            : "Ad Account Facebook: ricerche, architettura e scalabilità"}
         </h2>
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
           <p>
             {isEn
-              ? "Searches for Facebook ad accounts, verified Business Managers, and farmed profiles usually come from media buyers and agencies trying to separate risk, billing, and team permissions. A single 1 Ad Account slot works well for isolating one offer or client budget, while a Verified Business Manager centralizes domains, pixels, and long-term governance."
-              : "Le ricerche su ad account Facebook, Business Manager verificati e profili farmati nascono quasi sempre dall'esigenza di separare rischi, pagamenti e permessi del team. Un singolo Ad Account (15 €) è utile per isolare una campagna o un cliente, mentre un Business Manager verificato (160 €) centralizza domini, pixel e governance nel lungo periodo."}
+              ? "Most organic searches for Facebook ad accounts, verified Business Managers, and farmed profiles come from media buyers, e-commerce teams, and agencies trying to eliminate operational bottlenecks. Relying on a single profile or billing method creates fragility when budgets grow or team members rotate."
+              : "Gran parte delle ricerche organiche su ad account Facebook, Business Manager verificati e profili farmati nasce da media buyer, team e-commerce e agenzie che vogliono eliminare i colli di bottiglia operativi. Affidarsi a un solo profilo o metodo di pagamento crea fragilità quando i budget crescono o i membri del team cambiano."}
           </p>
           <p>
             {isEn
-              ? "Pairing a Farmed Profile (€20) or a Profile + BM combo (€30) with disciplined 2FA hygiene and dedicated virtual cards helps keep campaign continuity predictable without relying on a single point of failure."
-              : "Abbinare un Profilo Farmato (20 €) o un pacchetto Profilo + BM (30 €) a una gestione ordinata della 2FA e a carte virtuali dedicate aiuta a mantenere continuità sulle campagne senza dipendere da un solo punto di rottura."}
+              ? "A clean pillar architecture separates ownership from execution: a Verified Business Manager (€160) anchors domains, pixels, and catalogs; a Profile + BM bundle (€30) accelerates onboarding; a Farmed Profile (€20) supports backup and 2FA hygiene; and 1 Ad Account (€15) isolates spend per offer or client."
+              : "Una struttura pilastro ben progettata separa proprietà ed esecuzione: un Business Manager Verificato (160 €) centralizza domini, pixel e cataloghi; il pacchetto Profilo + BM (30 €) velocizza l'avvio; un Profilo Farmato (20 €) supporta backup e igiene 2FA; 1 Ad Account (15 €) isola la spesa per singola offerta o cliente."}
           </p>
+          <p>
+            {isEn
+              ? "Pairing these assets with dedicated virtual cards and consistent billing limits makes reporting cleaner and reduces friction during multi-market scaling."
+              : "Abbinare questi asset a carte virtuali dedicate e a limiti di spesa coerenti rende la reportistica più pulita e riduce gli attriti durante l'espansione su più mercati."}
+          </p>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {FAQS.map((faq) => (
+            <div key={faq.qIt} className="rounded-xl border p-5">
+              <h3 className="font-semibold">{isEn ? faq.qEn : faq.qIt}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {isEn ? faq.aEn : faq.aIt}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
     </>
