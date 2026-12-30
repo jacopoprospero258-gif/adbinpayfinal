@@ -121,7 +121,31 @@ export default async function HomePage({ params }: LangParams) {
         <SectionHeading id="faq" eyebrow="FAQ" title={home.faqTitle} />
         <FaqList faqs={faq.virtualCards.slice(0, 4)} headingId="faq" />
       </section>
-
+<section className="mx-auto max-w-5xl px-4 py-10">
+        <div className="flex flex-col gap-4 rounded-2xl border p-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {locale === "en" ? "Assets & Setup" : "Asset & Setup"}
+            </p>
+            <h2 className="mt-1 text-2xl font-bold">
+              {locale === "en"
+                ? "Business Managers, Profiles & Farm Setups"
+                : "Business Manager, Profili e Strutture Farm"}
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+              {locale === "en"
+                ? "Verified accounts, ready-to-use profiles, and multi-asset setups to pair with virtual cards."
+                : "Account verificati, profili pronti all'uso e configurazioni multi-asset da affiancare alle carte virtuali."}
+            </p>
+          </div>
+          <Link
+            href={localePath(locale, "/business-manager")}
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-foreground px-5 py-3 text-sm font-medium text-background transition hover:opacity-90"
+          >
+            {locale === "en" ? "Open Business Manager" : "Apri Business Manager"}
+          </Link>
+        </div>
+      </section>
       <CtaBand locale={locale} {...home.cta} />
     </>
   )
