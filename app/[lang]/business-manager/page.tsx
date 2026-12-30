@@ -162,7 +162,6 @@ export default async function BusinessManagerPage({ params }: LangParams) {
   const isEn = locale === "en";
 
   const buyLabel = isEn ? "Buy now" : "Acquista ora";
-  // Punta a una rotta esistente per evitare 404 finché non colleghi il checkout dedicato
   const buyHref = localePath(locale, "/virtual-cards");
 
   const breadcrumbSchema = {
@@ -173,13 +172,13 @@ export default async function BusinessManagerPage({ params }: LangParams) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: https://adbinpayfinal.vercel.app${localePath(locale, "")},
+        item: `https://adbinpayfinal.vercel.app${localePath(locale, "")}`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: isEn ? "Ad Accounts & BM" : "Ad Account e BM",
-        item: https://adbinpayfinal.vercel.app${localePath(locale, "/business-manager")},
+        item: `https://adbinpayfinal.vercel.app${localePath(locale, "/business-manager")}`,
       },
     ],
   };
