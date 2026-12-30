@@ -5,6 +5,10 @@ type PageProps = {
   params: Promise<{ lang: string }>;
 };
 
+const WHATSAPP_URL =
+  "https://wa.me/19453986602?text=Ciao%20AdBinPay%2C%20vorrei%20info%20su%20Ad%20Account%20e%20Business%20Manager.";
+const TELEGRAM_URL = "https://t.me/Adbinpay";
+
 const PRODUCTS = [
   {
     id: "profilo-piu-bm",
@@ -159,8 +163,8 @@ const FAQS = [
   {
     qIt: "Quando conviene scegliere 1 Ad Account (15 €) rispetto a un Business Manager Verificato (160 €)?",
     qEn: "When should you pick 1 Ad Account (€15) vs. a Verified Business Manager (€160)?",
-    aIt: "1 Ad Account è ideale per isolare una singola campagna, un test o un cliente con budget separato; il Business Manager Verificato serve quando devi centralizzare domini, pixel, cataloghi e più account sotto un perimetro aziendale strutturato.",
-    aEn: "1 Ad Account fits isolating a single campaign, test, or client budget; a Verified Business Manager fits centralizing domains, pixels, catalogs, and multiple accounts under one structured hub.",
+    aIt: "Quando hai già un perimetro attivo e vuoi aggiungere slot (1, 2, 3, 4, 5 o più Ad Account) per test, clienti o rotazione campagne, il singolo Ad Account è la scelta più snella. Il Business Manager Verificato (160 €) ha senso quando devi centralizzare domini, pixel, cataloghi e governance multi-account; inoltre, distribuire la spesa su più Ad Account aiuta a tenere in vita e più stabile l'operatività del Business Manager evitando di caricare tutto su un solo slot.",
+    aEn: "When you already have an active hub and want extra slots (1, 2, 3, 4, 5 or more Ad Accounts) for testing, clients, or rotation, a single Ad Account is leaner. A Verified Business Manager (€160) makes sense when centralizing domains, pixels, catalogs, and governance; spreading spend across multiple Ad Accounts also helps keep Business Manager operations alive and more resilient than overloading one slot.",
   },
   {
     qIt: "Che differenza c'è tra Profilo Farmato (20 €) e Profilo + BM (30 €)?",
@@ -251,8 +255,8 @@ export default async function BusinessManagerPage({ params }: PageProps) {
         </h1>
         <p className="mt-3 max-w-3xl text-base text-muted-foreground">
           {isEn
-            ? "Transparent pricing, 2FA delivery standards, and SEO architecture guide for Profile + BM (€30), Verified Business Manager (€160), Farmed Profile (€20), and 1 Ad Account (€15)."
-            : "Prezzi trasparenti, standard di consegna con 2FA e guida SEO per Profilo + BM (30 €), Business Manager Verificato (160 €), Profilo Farmato (20 €) e 1 Ad Account (15 €)."}
+            ? "Transparent pricing, 2FA delivery standards, and practical architecture for Profile + BM (€30), Verified Business Manager (€160), Farmed Profile (€20), and 1 Ad Account (€15)."
+            : "Prezzi trasparenti, standard di consegna con 2FA e architettura pratica per Profilo + BM (30 €), Business Manager Verificato (160 €), Profilo Farmato (20 €) e 1 Ad Account (15 €)."}
         </p>
 
         <nav
@@ -273,7 +277,7 @@ export default async function BusinessManagerPage({ params }: PageProps) {
             </li>
             <li>
               <a href="#guida-ad-account" className="underline underline-offset-4">
-                {isEn ? "3. Ad Account SEO Guide" : "3. Guida SEO Ad Account"}
+                {isEn ? "3. Ad Accounts Guide" : "3. Guida sugli Ad Account"}
               </a>
             </li>
           </ul>
@@ -360,38 +364,18 @@ export default async function BusinessManagerPage({ params }: PageProps) {
       <section id="guida-ad-account" className="mx-auto max-w-6xl px-4 py-10 space-y-6">
         <h2 className="text-2xl font-bold tracking-tight">
           {isEn
-            ? "Facebook Ad Accounts: search intent, structure, and scaling"
-            : "Ad Account Facebook: ricerche, architettura e scalabilità"}
+            ? "Facebook Ad Accounts: multi-slot setups, search demand, and continuity"
+            : "Ad Account Facebook: slot multipli, ricerche reali e continuità"}
         </h2>
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
           <p>
             {isEn
-              ? "Most organic searches for Facebook ad accounts, verified Business Managers, and farmed profiles come from media buyers, e-commerce teams, and agencies trying to eliminate operational bottlenecks. Relying on a single profile or billing method creates fragility when budgets grow or team members rotate."
-              : "Gran parte delle ricerche organiche su ad account Facebook, Business Manager verificati e profili farmati nasce da media buyer, team e-commerce e agenzie che vogliono eliminare i colli di bottiglia operativi. Affidarsi a un solo profilo o metodo di pagamento crea fragilità quando i budget crescono o i membri del team cambiano."}
+              ? "In real media buying, one of the biggest practical advantages of adding 1, 2, 3, 4, 5 or more Ad Accounts is operational continuity. Spreading budgets, tests, and creatives across multiple ad accounts helps keep the Business Manager alive and balanced instead of concentrating every risk and spend spike on a single account."
+              : "Nella pratica del media buying, uno dei vantaggi concreti di affiancare 1, 2, 3, 4, 5 o più Ad Account è la continuità operativa. Distribuire budget, test e creatività su più account pubblicitari aiuta a tenere in vita e più equilibrato il Business Manager, evitando di concentrare tutta la spesa e gli imprevisti su un solo slot."}
           </p>
           <p>
             {isEn
-              ? "A clean pillar architecture separates ownership from execution: a Verified Business Manager (€160) anchors domains, pixels, and catalogs; a Profile + BM bundle (€30) accelerates onboarding; a Farmed Profile (€20) supports backup and 2FA hygiene; and 1 Ad Account (€15) isolates spend per offer or client."
-              : "Una struttura pilastro ben progettata separa proprietà ed esecuzione: un Business Manager Verificato (160 €) centralizza domini, pixel e cataloghi; il pacchetto Profilo + BM (30 €) velocizza l'avvio; un Profilo Farmato (20 €) supporta backup e igiene 2FA; 1 Ad Account (15 €) isola la spesa per singola offerta o cliente."}
+              ? "Organic demand around Facebook ad accounts, verified Business Managers, and farmed profiles reflects how teams solve different bottlenecks: a Verified Business Manager (€160) anchors domains, pixels, and governance; Profile + BM (€30) speeds up onboarding; a Farmed Profile (€20) supports 2FA and rotation; and 1 Ad Account (€15) gives clean room to scale slot by slot."
+              : "Le ricerche su ad account Facebook, Business Manager verificati e profili farmati rispondono a colli di bottiglia diversi: un Business Manager Verificato (160 €) centralizza domini, pixel e governance; Profilo + BM (30 €) velocizza l'avvio; un Profilo Farmato (20 €) supporta 2FA e rotazione; 1 Ad Account (15 €) dà margine per aggiungere slot uno alla volta."}
           </p>
           <p>
-            {isEn
-              ? "Pairing these assets with dedicated virtual cards and consistent billing limits makes reporting cleaner and reduces friction during multi-market scaling."
-              : "Abbinare questi asset a carte virtuali dedicate e a limiti di spesa coerenti rende la reportistica più pulita e riduce gli attriti durante l'espansione su più mercati."}
-          </p>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {FAQS.map((faq) => (
-            <div key={faq.qIt} className="rounded-xl border p-5">
-              <h3 className="font-semibold">{isEn ? faq.qEn : faq.qIt}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {isEn ? faq.aEn : faq.aIt}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
-  );
-}
